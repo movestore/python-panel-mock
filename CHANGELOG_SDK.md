@@ -1,5 +1,34 @@
 # Changelog SDK
 
+## 2026-11 `v3.1.2`
+
+- deleted deprecated auxiliary/local-files folder
+- added input5 with large number of individuals
+
+## 2026-09 `v3.1.1`
+
+- Updated `README.md` including new sections
+- Updated `MovingPandas Trajectory Collection` input files
+
+## 2026-09 `v3.1.0`
+
+- the template now pins `python=3.14` (was 3.11).
+
+**This does not change your App.** `environment.yml` is excluded from the template sync, so
+your repository keeps its own. If you want the newer Python, edit your `environment.yml`
+yourself and rebuild - and check what your dependencies resolve to afterwards, because conda
+resolves them against today's conda-forge, not against the day your App was first built.
+
+## 2026-07 `v3.0.0`
+
+**Breaking change.** The App output is now always written as a gzip-compressed pickle. Apps built
+against an earlier SDK cannot read it, so every Python App has to be rebuilt against this SDK.
+
+- the App output is written gzip-compressed, typically around a tenth of its previous size.
+- App input is read whether it is compressed or not - the SDK detects which, so your App does not
+  have to care.
+- shipped sample and test input files are now gzip-compressed (`.pickle.gz`).
+
 ## 2025-07 `v2.3.0`
 
 - introduce app-setting-type `SECRET`
